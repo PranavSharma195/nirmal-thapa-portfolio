@@ -38,7 +38,7 @@ SITE_TEXT = {
 ACHIEVEMENTS = []
 
 # Set to None to remove the credit line from the footer.
-BUILDER_CREDIT = "Designed and built by Pranav Sharma"
+BUILDER_CREDIT = None
 
 # Year of his first role (Blue Muffin Studio, Feb 2014). Used for the "years" counter.
 FIRST_YEAR = 2014

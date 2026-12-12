@@ -1,0 +1,234 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="badge"><span class="badge__dot" aria-hidden="true"></span>{{ person.role }}, {{ person.org }}</p>
+
+      <h1 class="name" aria-label="{{ person.name }}">
+        <span class="ln" aria-hidden="true">Nirmal</span>
+        <span class="ln" aria-hidden="true">Thapa</span>
+      </h1>
+
+      <p class="lede">
+        Started in <span class="hl hl--1">the software industry</span>,
+        worked in <span class="hl hl--2">the retail industry</span>
+        and now works in <span class="hl hl--3">the education industry</span>.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--solid mag" href="#contact">Get in touch</a>
+        <a class="btn btn--line mag" href="{{ person.linkedin }}" target="_blank" rel="noopener">
+          <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn profile
+        </a>
+      </div>
+
+      <ul class="facts">
+        {% for f in facts %}
+        <li class="fact">
+          <span class="tile"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-{{ f.icon }}"/></svg></span>
+          <span class="fact__text"><strong>{{ f.title }}</strong><span>{{ f.meta }}</span></span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <figure class="stage" id="stage">
+      <span class="stage__disc" aria-hidden="true"></span>
+      <span class="stage__dots" aria-hidden="true"></span>
+      <div class="tilt" id="tilt">
+        <div class="ring">
+          <div class="arch">
+            <img
+              src="{% static 'main/images/nirmal-1200.webp' %}"
+              srcset="{% static 'main/images/nirmal-700.webp' %} 700w, {% static 'main/images/nirmal-1200.webp' %} 1200w"
+              sizes="(max-width: 900px) 80vw, 460px"
+              width="1200" height="1280" alt="{{ person.photo_alt }}" fetchpriority="high">
+          </div>
+        </div>
+        {% for c in float_cards %}
+        <div class="fc fc--{% if forloop.first %}a{% else %}b{% endif %}">
+          <span class="tile tile--gold"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-{{ c.icon }}"/></svg></span>
+          <span class="fc__text"><strong>{{ c.title }}</strong><span>{{ c.meta }}</span></span>
+        </div>
+        {% endfor %}
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Scrolling strips -->
+<section class="strips" aria-label="Organisations and skills">
+  <div class="marq" aria-hidden="true">
+    <div class="marq__track">
+      {% for _ in "ab" %}{% for o in marquee_orgs %}<span class="marq__item"><i class="marq__mono">{{ o|slice:":1" }}</i>{{ o }}</span>{% endfor %}{% endfor %}
+    </div>
+  </div>
+  <div class="marq marq--rev marq--soft" aria-hidden="true">
+    <div class="marq__track">
+      {% for _ in "ab" %}{% for s in marquee_skills %}<span class="marq__item">{{ s }}</span>{% endfor %}{% endfor %}
+    </div>
+  </div>
+  <p class="visually-hidden">Organisations: {{ marquee_orgs|join:", " }}. Skills and subjects: {{ marquee_skills|join:", " }}.</p>
+</section>
+
+<!-- At a glance -->
+<section class="sec sec--tight">
+  <div class="wrap">
+    <ul class="stats rv rv--z" data-stagger>
+      {% for s in stats %}
+      <li class="stat spot">
+        <span class="stat__num"><span class="count" data-to="{{ s.value }}">{{ s.value }}</span></span>
+        <span class="stat__label">{{ s.label }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- Career path -->
+<section class="sec" id="path" aria-labelledby="path-title">
+  <div class="wrap">
+    <h2 class="h2 h2--center split" id="path-title">From software to academic leadership</h2>
+
+    <div class="tl" id="tl">
+      <span class="tl__spine" aria-hidden="true"><span class="tl__fill" id="tl-fill"></span></span>
+
+      {% for item in timeline %}
+        {% if item.kind == "era" %}
+        <div class="tl-era rv rv--z">
+          <div class="tl-era__card">
+            <p class="tl-era__name">{{ item.era.name }}</p>
+            <p class="tl-era__meta">{{ item.era.years }}. {{ item.era.gloss }}</p>
+          </div>
+        </div>
+        {% else %}
+        {% with entry=item.entry %}
+        <article class="tl-item tl-item--{{ item.side }}">
+          <span class="tl-node" aria-hidden="true"></span>
+          <div class="tl-card card spot rv rv--{% if item.side == 'left' %}l{% else %}r{% endif %}">
+            <div class="tl-card__top">
+              <p class="pill">{{ entry.dates }}</p>
+              {% if entry.current %}<p class="pill pill--gold">Current role</p>{% endif %}
+            </div>
+            <h3 class="tl-card__org">{{ entry.org }}</h3>
+
+            <ul class="roles">
+              {% for role in entry.roles %}
+              <li class="role">
+                <div class="role__head">
+                  <h4 class="role__title">{{ role.title }}</h4>
+                  {% if entry.roles|length > 1 and role.dates %}<span class="role__dates">{{ role.dates }}</span>{% endif %}
+                </div>
+                {% if role.points %}
+                <ul class="role__points">
+                  {% for point in role.points %}<li>{{ point }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </article>
+        {% endwith %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Skills, education, certifications -->
+<section class="sec sec--tint" id="profile" aria-labelledby="profile-title">
+  <div class="wrap">
+    <h2 class="h2 split" id="profile-title">Skills, education and certifications</h2>
+
+    <div class="grid3" data-stagger>
+      <div class="pcard card spot rv">
+        <div class="pcard__head">
+          <span class="tile"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-compass"/></svg></span>
+          <h3 class="h3">Top skills</h3>
+        </div>
+        <ul class="skills">
+          {% for skill in top_skills %}
+          <li class="skill">
+            <span class="skill__ico"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-{{ skill.icon }}"/></svg></span>
+            <span class="skill__name">{{ skill.name }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="pcard card spot rv">
+        <div class="pcard__head">
+          <span class="tile"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-cap"/></svg></span>
+          <h3 class="h3">Education</h3>
+        </div>
+        <ul class="edu">
+          {% for e in education %}
+          <li class="edu__item">
+            <p class="edu__degree">{{ e.degree }}</p>
+            <p class="edu__field">{{ e.field }}</p>
+            <p class="edu__meta">{{ e.school }}, {{ e.years }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="pcard card spot rv">
+        <div class="pcard__head">
+          <span class="tile"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h3 class="h3">Certifications</h3>
+        </div>
+        <ul class="certs">
+          {% for c in certifications %}
+          <li><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>{{ c }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="sec" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact rv rv--z">
+      <span class="contact__orb contact__orb--1" aria-hidden="true"></span>
+      <span class="contact__orb contact__orb--2" aria-hidden="true"></span>
+
+      <h2 class="contact__title split" id="contact-title">Write to me</h2>
+      <p class="contact__lead">Pick a topic and your own email app opens with the subject already filled in.</p>
+
+      <ul class="topics" data-stagger>
+        {% for t in topics %}
+        <li class="rv">
+          <a class="tcard spot" href="{{ t.href }}">
+            <span class="tile tile--lg"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-{{ t.icon }}"/></svg></span>
+            <span class="tcard__label">{{ t.label }}</span>
+            <span class="tcard__hint">{{ t.hint }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="contact__direct">
+        <a class="contact__email" href="{{ mailto_plain }}">
+          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg>{{ person.email }}
+        </a>
+        <button class="btn btn--line mag" type="button" id="copy-email" data-email="{{ person.email }}">
+          <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-label">Copy email address</span>
+        </button>
+        <a class="btn btn--solid mag" href="{{ person.linkedin }}" target="_blank" rel="noopener">
+          <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg>Connect on LinkedIn
+        </a>
+        <span class="visually-hidden" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -682,3 +682,15 @@ main, .footer { position: relative; z-index: 1; }
   .tl-node { background: var(--gold); }
   .marq__track { animation: none; }
 }
+
+/* ---- achievements (appears once at least one is added in the admin) ----- */
+
+.ach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ach__item { padding: clamp(22px, 2.6vw, 30px); display: flex; flex-direction: column; gap: 8px; }
+.ach__item:hover { transform: translateY(-5px); box-shadow: var(--sh-2); }
+.ach__item .tile { margin-bottom: 8px; }
+.ach__title { font-size: 1.4rem; letter-spacing: -0.02em; line-height: 1.2; }
+.ach__meta { font-size: .94rem; font-weight: 600; color: var(--gold-deep); }
+.ach__text { color: var(--ink-2); line-height: 1.55; }
+@media (max-width: 1020px) { .ach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ach { grid-template-columns: 1fr; } }

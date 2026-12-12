@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ person.name }} | {{ person.role }}, {{ person.org }}{% endblock %}</title>
-  <meta name="description" content="{{ person.name }} is the {{ person.role }} at {{ person.org }}. His career runs from software development through retail to academic leadership.">
+  <meta name="description" content="{{ person.meta_description }}">
   <meta name="theme-color" content="#F7F9FC" id="theme-color">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{{ person.name }} | {{ person.role }}, {{ person.org }}">
-  <meta property="og:description" content="From software development and retail to academic leadership.">
+  <meta property="og:description" content="{{ person.meta_description }}">
   <meta property="og:image" content="{{ photo_url }}">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="{% static 'main/images/favicon.svg' %}" type="image/svg+xml">
   <link rel="preload" href="{% static 'main/fonts/fraunces.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'main/fonts/hanken-grotesk.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=5">
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=6">
 
   <script>
     /* Light is the default. Only restore the dark theme if the visitor chose it earlier. */
@@ -94,6 +94,6 @@
     </div>
   </footer>
 
-  <script src="{% static 'main/js/main.js' %}?v=5"></script>
+  <script src="{% static 'main/js/main.js' %}?v=6"></script>
 </body>
 </html>

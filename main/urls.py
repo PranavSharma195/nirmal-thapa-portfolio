@@ -6,4 +6,5 @@ app_name = "main"
 
 urlpatterns = [
     path("", views.index, name="index"),
+    path("photo/<str:size>.webp", views.photo, name="photo"),
 ]

@@ -1,5 +1,5 @@
 {% extends "main/base.html" %}
-{% load static %}
+{% load static portfolio %}
 
 {% block content %}
 
@@ -10,15 +10,11 @@
       <p class="badge"><span class="badge__dot" aria-hidden="true"></span>{{ person.role }}, {{ person.org }}</p>
 
       <h1 class="name" aria-label="{{ person.name }}">
-        <span class="ln" aria-hidden="true">Nirmal</span>
-        <span class="ln" aria-hidden="true">Thapa</span>
+        <span class="ln" aria-hidden="true">{{ person.first_name }}</span>
+        <span class="ln" aria-hidden="true">{{ person.last_name }}</span>
       </h1>
 
-      <p class="lede">
-        Started in <span class="hl hl--1">the software industry</span>,
-        worked in <span class="hl hl--2">the retail industry</span>
-        and now works in <span class="hl hl--3">the education industry</span>.
-      </p>
+      <p class="lede">{{ person.intro|highlight }}</p>
 
       <div class="hero__actions">
         <a class="btn btn--solid mag" href="#contact">Get in touch</a>
@@ -44,8 +40,8 @@
         <div class="ring">
           <div class="arch">
             <img
-              src="{% static 'main/images/nirmal-1200.webp' %}"
-              srcset="{% static 'main/images/nirmal-700.webp' %} 700w, {% static 'main/images/nirmal-1200.webp' %} 1200w"
+              src="{{ photo_large }}"
+              srcset="{{ photo_small }} 700w, {{ photo_large }} 1200w"
               sizes="(max-width: 900px) 80vw, 460px"
               width="1200" height="1280" alt="{{ person.photo_alt }}" fetchpriority="high">
           </div>
@@ -93,7 +89,7 @@
 <!-- Career path -->
 <section class="sec" id="path" aria-labelledby="path-title">
   <div class="wrap">
-    <h2 class="h2 h2--center split" id="path-title">From software to academic leadership</h2>
+    <h2 class="h2 h2--center split" id="path-title">{{ person.career_heading }}</h2>
 
     <div class="tl" id="tl">
       <span class="tl__spine" aria-hidden="true"><span class="tl__fill" id="tl-fill"></span></span>
@@ -144,7 +140,7 @@
 <!-- Skills, education, certifications -->
 <section class="sec sec--tint" id="profile" aria-labelledby="profile-title">
   <div class="wrap">
-    <h2 class="h2 split" id="profile-title">Skills, education and certifications</h2>
+    <h2 class="h2 split" id="profile-title">{{ person.profile_heading }}</h2>
 
     <div class="grid3" data-stagger>
       <div class="pcard card spot rv">
@@ -172,7 +168,7 @@
           <li class="edu__item">
             <p class="edu__degree">{{ e.degree }}</p>
             <p class="edu__field">{{ e.field }}</p>
-            <p class="edu__meta">{{ e.school }}, {{ e.years }}</p>
+            <p class="edu__meta">{{ e.school }}{% if e.years %}, {{ e.years }}{% endif %}</p>
           </li>
           {% endfor %}
         </ul>
@@ -185,13 +181,32 @@
         </div>
         <ul class="certs">
           {% for c in certifications %}
-          <li><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>{{ c }}</span></li>
+          <li><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>{{ c.title }}</span></li>
           {% endfor %}
         </ul>
       </div>
     </div>
   </div>
 </section>
+
+{% if achievements %}
+<!-- Achievements -->
+<section class="sec" id="achievements" aria-labelledby="ach-title">
+  <div class="wrap">
+    <h2 class="h2 split" id="ach-title">{{ person.achievements_heading }}</h2>
+    <ul class="ach" data-stagger>
+      {% for a in achievements %}
+      <li class="ach__item card spot rv">
+        <span class="tile tile--gold"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-spark"/></svg></span>
+        <h3 class="ach__title">{{ a.title }}</h3>
+        {% if a.issuer or a.year %}<p class="ach__meta">{{ a.issuer }}{% if a.issuer and a.year %}, {% endif %}{{ a.year }}</p>{% endif %}
+        {% if a.description %}<p class="ach__text">{{ a.description }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
 <!-- Contact -->
 <section class="sec" id="contact" aria-labelledby="contact-title">
@@ -200,8 +215,8 @@
       <span class="contact__orb contact__orb--1" aria-hidden="true"></span>
       <span class="contact__orb contact__orb--2" aria-hidden="true"></span>
 
-      <h2 class="contact__title split" id="contact-title">Write to me</h2>
-      <p class="contact__lead">Pick a topic and your own email app opens with the subject already filled in.</p>
+      <h2 class="contact__title split" id="contact-title">{{ person.contact_heading }}</h2>
+      <p class="contact__lead">{{ person.contact_lead }}</p>
 
       <ul class="topics" data-stagger>
         {% for t in topics %}

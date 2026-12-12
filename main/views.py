@@ -2,64 +2,94 @@ import json
 from datetime import date
 from urllib.parse import quote
 
+from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.templatetags.static import static
+from django.urls import reverse
 
-from . import data
+from . import content as site
 
 
-def _mailto(subject, body):
+def _mailto(email, subject, body):
     # quote() with safe="" turns spaces into %20, which mailto: links need.
-    return f"mailto:{data.PERSON['email']}?subject={quote(subject, safe='')}&body={quote(body, safe='')}"
+    return f"mailto:{email}?subject={quote(subject, safe='')}&body={quote(body, safe='')}"
 
 
-def _stats():
-    entries = [e for era in data.ERAS for e in era["entries"]]
-    roles = sum(len(e["roles"]) for e in entries)
-    orgs = len({e["org"] for e in entries})
+def _stats(c, orgs_count, roles_count):
+    p = c["person"]
     return [
-        {"value": date.today().year - data.FIRST_YEAR, "label": "Years since his first role"},
-        {"value": len(data.ERAS), "label": "Industries"},
-        {"value": orgs, "label": "Organisations"},
-        {"value": roles, "label": "Roles held"},
+        {"value": max(0, date.today().year - c["first_year"]), "label": p["years_label"]},
+        {"value": len(c["eras"]), "label": p["industries_label"]},
+        {"value": orgs_count, "label": p["organisations_label"]},
+        {"value": roles_count, "label": p["roles_label"]},
     ]
 
 
 def index(request):
-    person = data.PERSON
-    photo = request.build_absolute_uri(static("main/images/nirmal-1200.webp"))
+    c = site.load()
+    person = c["person"]
+
+    if c["photo"]:
+        v = c["photo"]["version"]
+        photo_large = reverse("main:photo", args=["large"]) + f"?v={v}"
+        photo_small = reverse("main:photo", args=["small"]) + f"?v={v}"
+    else:
+        photo_large = static("main/images/nirmal-1200.webp")
+        photo_small = static("main/images/nirmal-700.webp")
+    photo_abs = request.build_absolute_uri(photo_large)
 
     schema = {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": person["name"],
         "jobTitle": person["role"],
-        "worksFor": {"@type": "CollegeOrUniversity", "name": person["org"]},
+        "worksFor": {"@type": "Organization", "name": person["org"]},
         "email": person["email"],
-        "image": photo,
+        "image": photo_abs,
         "sameAs": [person["linkedin"]],
-        "alumniOf": {"@type": "CollegeOrUniversity", "name": "London Metropolitan University"},
     }
 
-    orgs = data.organisations()
+    entries = [e for era in c["eras"] for e in era["entries"]]
+    roles = sum(len(e["roles"]) for e in entries)
+    org_names = {e["org"] for e in entries}
+
     context = {
         "person": person,
-        "timeline": data.build_timeline(),
-        "stats": _stats(),
-        "facts": data.HERO_FACTS,
-        "float_cards": data.FLOAT_CARDS,
-        "marquee_orgs": orgs,
-        "marquee_skills": data.MARQUEE_SKILLS,
-        "top_skills": data.TOP_SKILLS,
-        "education": data.EDUCATION,
-        "certifications": data.CERTIFICATIONS,
+        "timeline": site.build_timeline(c["eras"]),
+        "stats": _stats(c, len(org_names), roles),
+        "facts": c["facts"],
+        "float_cards": c["float_cards"][:2],
+        "marquee_orgs": site.organisations(c["eras"], c["education"]),
+        "marquee_skills": c["ticker_skills"],
+        "top_skills": c["top_skills"],
+        "education": c["education"],
+        "certifications": c["certifications"],
+        "achievements": c["achievements"],
         "topics": [
-            {"label": t["label"], "hint": t["hint"], "icon": t["icon"], "href": _mailto(t["subject"], t["body"])}
-            for t in data.CONTACT_TOPICS
+            {"label": t["label"], "hint": t["hint"], "icon": t["icon"],
+             "href": _mailto(person["email"], t["subject"], t["body"])}
+            for t in c["topics"]
         ],
         "mailto_plain": f"mailto:{person['email']}",
-        "builder_credit": data.BUILDER_CREDIT,
-        "photo_url": photo,
+        "builder_credit": person["builder_credit"],
+        "photo_large": photo_large,
+        "photo_small": photo_small,
+        "photo_url": photo_abs,
         "schema_json": json.dumps(schema),
     }
     return render(request, "main/index.html", context)
+
+
+def photo(request, size):
+    """Serves the photo uploaded in the admin (kept in the database)."""
+    from .models import SiteSettings
+
+    s = SiteSettings.objects.first()
+    blob = None
+    if s and size in ("large", "small"):
+        blob = s.photo_large if size == "large" else s.photo_small
+    if not blob:
+        raise Http404
+    response = HttpResponse(bytes(blob), content_type="image/webp")
+    response["Cache-Control"] = "public, max-age=31536000, immutable"  # the ?v= number changes with each upload
+    return response

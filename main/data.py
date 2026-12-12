@@ -15,11 +15,30 @@ PERSON = {
     "also": "Director of Quality and Alignment at Innovate Nepal Group",
     "email": "nirmal.thapa@islingtoncollege.edu.np",
     "linkedin": "https://www.linkedin.com/in/nirmal-thapa-252808152",
+    "last_name": "Thapa",
     "photo_alt": "Nirmal Thapa seated at his desk, working on a laptop",
 }
 
+# Default wording for the headings and small texts on the page.
+# (A *phrase* in the intro is highlighted on the page.)
+SITE_TEXT = {
+    "intro": "Started in *the software industry*, worked in *the retail industry* and now works in *the education industry*.",
+    "meta_description": "Nirmal Thapa is the Chief Academic Officer at Islington College. His career runs from software development through retail to academic leadership.",
+    "career_heading": "From software to academic leadership",
+    "profile_heading": "Skills, education and certifications",
+    "achievements_heading": "Achievements",
+    "contact_heading": "Write to me",
+    "contact_lead": "Pick a topic and your own email app opens with the subject already filled in.",
+    "years_label": "Years since first role",
+    "industries_label": "Industries",
+    "organisations_label": "Organisations",
+    "roles_label": "Roles held",
+}
+
+ACHIEVEMENTS = []
+
 # Set to None to remove the credit line from the footer.
-BUILDER_CREDIT = None
+BUILDER_CREDIT = "Designed and built by Pranav Sharma"
 
 # Year of his first role (Blue Muffin Studio, Feb 2014). Used for the "years" counter.
 FIRST_YEAR = 2014

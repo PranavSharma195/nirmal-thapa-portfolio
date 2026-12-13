@@ -22,7 +22,7 @@ PERSON = {
 # Default wording for the headings and small texts on the page.
 # (A *phrase* in the intro is highlighted on the page.)
 SITE_TEXT = {
-    "intro": "Started in *the software industry*, worked in *the retail industry* and now works in *the education industry*.",
+    "intro": "Started in *the software industry*, worked in *the retail industry* and now working in *the education industry*.",
     "meta_description": "Nirmal Thapa is the Chief Academic Officer at Islington College. His career runs from software development through retail to academic leadership.",
     "career_heading": "From software to academic leadership",
     "profile_heading": "Skills, education and certifications",

@@ -82,7 +82,9 @@ ADMIN_PATH = os.environ.get("ADMIN_PATH", "edit-portfolio/").strip("/") + "/"
 
 # Logins are kept in a signed cookie, so no session table is needed.
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
-SESSION_COOKIE_AGE = 60 * 60 * 12
+SESSION_COOKIE_AGE = 60 * 15            # logged out after 15 minutes without activity
+SESSION_SAVE_EVERY_REQUEST = True       # every click in the editor restarts the 15 minutes
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True  # closing the browser logs you out
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SECURE = ON_VERCEL
 CSRF_COOKIE_SECURE = ON_VERCEL
